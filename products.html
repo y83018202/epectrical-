@@ -1,0 +1,99 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EPECTRICAL | Products</title>
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; background: #f7f9fc; }
+    header { background: #0b3c5d; color: white; padding: 10px 15px; display: flex; align-items: center; gap: 10px; }
+    .logo { font-size: 20px; font-weight: bold; cursor: pointer; }
+    .btn { background: #f9a825; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; }.section-title { padding: 15px; font-size: 20px; font-weight: bold; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+  padding: 15px;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  text-align: center;
+  cursor: pointer;
+}
+
+.card img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+}
+
+.card h3 { margin: 8px 0 4px; font-size: 15px; }
+.card p { margin-bottom: 8px; color: #444; }
+
+footer { background: #0b3c5d; color: white; padding: 20px; text-align: center; }
+
+  </style>
+</head>
+<body><header>
+  <div class="logo" onclick="goHome()">EPECTRICAL</div>
+  <button class="btn" onclick="goServices()">Services</button>
+  <button class="btn" onclick="goLogin()">Login</button>
+</header><div class="section-title">All Products</div><div class="grid">
+  <div class="card" onclick="openProduct('LED Lights')">
+    <img src="https://images.unsplash.com/photo-1517685352821-92cf88aee5a5" />
+    <h3>LED Lights</h3>
+    <p>From ₹199</p>
+  </div>  <div class="card" onclick="openProduct('Tubelights')">
+    <img src="https://images.unsplash.com/photo-1597764699513-9a4c7a7e59b4" />
+    <h3>Tubelights</h3>
+    <p>From ₹249</p>
+  </div>  <div class="card" onclick="openProduct('Switches')">
+    <img src="https://images.unsplash.com/photo-1621905252472-943afaa20e20" />
+    <h3>Switches</h3>
+    <p>From ₹49</p>
+  </div>  <div class="card" onclick="openProduct('MCB')">
+    <img src="https://images.unsplash.com/photo-1581092918367-7a4c35f0d1e8" />
+    <h3>MCB</h3>
+    <p>From ₹199</p>
+  </div>  <div class="card" onclick="openProduct('Wires')">
+    <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758" />
+    <h3>Wires</h3>
+    <p>From ₹299</p>
+  </div>  <div class="card" onclick="openProduct('Fans')">
+    <img src="https://images.unsplash.com/photo-1581092918367-7a4c35f0d1e8" />
+    <h3>Fans</h3>
+    <p>From ₹999</p>
+  </div>  <div class="card" onclick="openProduct('Panels')">
+    <img src="https://images.unsplash.com/photo-1597764699513-9a4c7a7e59b4" />
+    <h3>Panels</h3>
+    <p>From ₹1499</p>
+  </div>  <div class="card" onclick="openProduct('Kitchen Tap')">
+    <img src="https://images.unsplash.com/photo-1600566752355-35792bedcfea" />
+    <h3>Kitchen Tap</h3>
+    <p>From ₹499</p>
+  </div>  <div class="card" onclick="openProduct('Bathroom Tap')">
+    <img src="https://images.unsplash.com/photo-1600566752355-35792bedcfea" />
+    <h3>Bathroom Tap</h3>
+    <p>From ₹399</p>
+  </div>  <div class="card" onclick="openProduct('Motor')">
+    <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758" />
+    <h3>Motor</h3>
+    <p>From ₹2999</p>
+  </div>
+</div><footer>
+  <p>© 2026 EPECTRICAL | Kochi, Kerala, India</p>
+</footer><script>
+  function goHome() { window.location.href = 'home.html'; }
+  function goServices() { window.location.href = 'services.html'; }
+  function goLogin() { window.location.href = 'login.html'; }
+
+  function openProduct(name) {
+    localStorage.setItem('selectedProduct', name);
+    window.location.href = 'product-detail.html';
+  }
+</script></body>
+</html>

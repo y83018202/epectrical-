@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EPECTRICAL | Service Details</title>
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; background: #f7f9fc; }
+    header { background: #0b3c5d; color: white; padding: 10px 15px; display: flex; align-items: center; gap: 10px; }
+    .logo { font-size: 20px; font-weight: bold; cursor: pointer; }
+    .btn { background: #f9a825; border: none; padding: 10px 14px; border-radius: 6px; cursor: pointer; }.container { padding: 15px; }
+.service-img { width: 100%; height: 220px; object-fit: cover; border-radius: 12px; }
+
+.title { font-size: 22px; font-weight: bold; margin: 12px 0; }
+.desc { color: #444; line-height: 1.6; }
+
+.info-box {
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+  margin-top: 15px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+footer { background: #0b3c5d; color: white; padding: 20px; text-align: center; margin-top: 20px; }
+
+.fixed-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: white;
+  padding: 10px;
+  display: flex;
+  gap: 10px;
+  box-shadow: 0 -2px 6px rgba(0,0,0,0.1);
+}
+
+.whatsapp { background: #25D366; color: white; }
+
+  </style>
+</head>
+<body><header>
+  <div class="logo" onclick="goHome()">EPECTRICAL</div>
+  <button class="btn" onclick="goServices()">Back to Services</button>
+</header><div class="container">
+  <img id="serviceImage" class="service-img" src="https://images.unsplash.com/photo-1581092160607-ee22621dd758" />  <div class="title" id="serviceTitle">Service Name</div>  <div class="desc">
+    Professional service by verified technicians in Kochi, Kerala. We provide quality workmanship, quick response, and affordable pricing.
+  </div>  <div class="info-box">
+    <h4>What’s Included</h4>
+    <ul>
+      <li>Inspection & diagnosis</li>
+      <li>Repair / installation</li>
+      <li>Testing & safety check</li>
+      <li>Cleanup after work</li>
+    </ul>
+  </div>  <div class="info-box">
+    <h4>Why Choose Us?</h4>
+    <ul>
+      <li>Verified technicians</li>
+      <li>On-time service</li>
+      <li>Transparent pricing</li>
+      <li>Customer support</li>
+    </ul>
+  </div>
+</div><div class="fixed-bar">
+  <button class="btn" style="flex:1;" onclick="bookNow()">Book Now</button>
+  <button class="btn whatsapp" style="flex:1;" onclick="openWhatsApp()">WhatsApp</button>
+</div><footer>
+  <p>© 2026 EPECTRICAL | Kochi, Kerala, India</p>
+</footer><script>
+  const serviceName = localStorage.getItem('selectedService');
+  document.getElementById('serviceTitle').innerText = serviceName || 'Service Details';
+
+  function goHome() { window.location.href = 'home.html'; }
+  function goServices() { window.location.href = 'services.html'; }
+
+  function bookNow() {
+    window.location.href = 'booking.html';
+  }
+
+  function openWhatsApp() {
+    const msg = `Hello, I want to book the service: ${serviceName}`;
+    const url = `https://wa.me/918921677351?text=${encodeURIComponent(msg)}`;
+    window.open(url, '_blank');
+  }
+</script></body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EPECTRICAL | Login</title>
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; background: #f7f9fc; }
+    header { background: #0b3c5d; color: white; padding: 10px 15px; display: flex; align-items: center; gap: 10px; }
+    .logo { font-size: 20px; font-weight: bold; cursor: pointer; }.container { padding: 20px; max-width: 400px; margin: auto; }
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  text-align: center;
+}
+
+.title { font-size: 22px; font-weight: bold; margin-bottom: 10px; }
+
+input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  margin-top: 10px;
+  font-size: 16px;
+}
+
+.btn {
+  background: #f9a825;
+  border: none;
+  padding: 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 15px;
+  font-size: 16px;
+}
+
+.btn-secondary {
+  background: #0b3c5d;
+  color: white;
+}
+
+.note {
+  font-size: 13px;
+  color: #666;
+  margin-top: 10px;
+}
+
+  </style>
+</head>
+<body><header>
+  <div class="logo" onclick="goHome()">EPECTRICAL</div>
+</header><div class="container">
+  <div class="card">
+    <div class="title">Login with Phone</div><input type="tel" id="phone" placeholder="Enter phone number with +91" />
+
+<div id="recaptcha-container"></div>
+
+<button class="btn" onclick="sendOTP()">Send OTP</button>
+
+<div id="otpSection" style="display:none;">
+  <input type="text" id="otp" placeholder="Enter OTP" />
+  <button class="btn btn-secondary" onclick="verifyOTP()">Verify OTP</button>
+</div>
+
+<div class="note">OTP will be sent via SMS</div>
+
+  </div>
+</div><script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
+  import { getAuth, RecaptchaVerifier, signInWithPhoneNumber } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCIjI0qaS7Ib2n2LNr8-Re022c6usAyrT0",
+    authDomain: "epetrical.firebaseapp.com",
+    projectId: "epetrical",
+    storageBucket: "epetrical.firebasestorage.app",
+    messagingSenderId: "1027038798008",
+    appId: "1:1027038798008:web:4bf3c0eb8cf2af717d944d",
+    measurementId: "G-ML597P1S0C"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  window.recaptchaVerifier = new RecaptchaVerifier('recaptcha-container', {
+    'size': 'invisible'
+  }, auth);
+
+  let confirmationResult;
+
+  window.sendOTP = function() {
+    const phone = document.getElementById('phone').value;
+    if (!phone) {
+      alert('Enter phone number with country code. Example: +919876543210');
+      return;
+    }
+
+    signInWithPhoneNumber(auth, phone, window.recaptchaVerifier)
+      .then((result) => {
+        confirmationResult = result;
+        document.getElementById('otpSection').style.display = 'block';
+        alert('OTP sent successfully');
+      })
+      .catch((error) => {
+        alert(error.message);
+      });
+  }
+
+  window.verifyOTP = function() {
+    const code = document.getElementById('otp').value;
+    if (!code) {
+      alert('Enter OTP');
+      return;
+    }
+
+    confirmationResult.confirm(code)
+      .then((result) => {
+        const user = result.user;
+        localStorage.setItem('loggedIn', 'true');
+        alert('Login successful');
+        window.location.href = 'home.html';
+      })
+      .catch((error) => {
+        alert('Invalid OTP');
+      });
+  }
+
+  window.goHome = function() {
+    window.location.href = 'home.html';
+  }
+</script></body>
+</html>

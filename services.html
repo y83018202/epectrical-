@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EPECTRICAL | Services</title>
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; background: #f7f9fc; }
+    a { text-decoration: none; color: inherit; }header { background: #0b3c5d; color: white; padding: 10px 15px; display: flex; align-items: center; gap: 10px; }
+.logo { font-size: 20px; font-weight: bold; cursor: pointer; }
+.btn { background: #f9a825; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; }
+
+.section-title { padding: 15px; font-size: 20px; font-weight: bold; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+  padding: 15px;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  text-align: center;
+  cursor: pointer;
+}
+
+.card img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+}
+
+.card h3 {
+  margin: 8px 0 6px;
+  font-size: 15px;
+}
+
+footer { background: #0b3c5d; color: white; padding: 20px; text-align: center; }
+
+  </style>
+</head>
+<body><header>
+  <div class="logo" onclick="goHome()">EPECTRICAL</div>
+  <button class="btn" onclick="goProducts()">Products</button>
+  <button class="btn" onclick="goLogin()">Login</button>
+</header><div class="section-title">All Services</div><div class="grid">
+  <div class="card" onclick="openService('House Wiring')">
+    <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758" />
+    <h3>House Wiring</h3>
+  </div>  <div class="card" onclick="openService('Plumbing')">
+    <img src="https://images.unsplash.com/photo-1600566752355-35792bedcfea" />
+    <h3>Plumbing</h3>
+  </div>  <div class="card" onclick="openService('Switch Board Fixing')">
+    <img src="https://images.unsplash.com/photo-1621905252472-943afaa20e20" />
+    <h3>Switch Board Fixing</h3>
+  </div>  <div class="card" onclick="openService('Inverter Service')">
+    <img src="https://images.unsplash.com/photo-1597764699513-9a4c7a7e59b4" />
+    <h3>Inverter Service</h3>
+  </div>  <div class="card" onclick="openService('Panel Board Service')">
+    <img src="https://images.unsplash.com/photo-1581092918367-7a4c35f0d1e8" />
+    <h3>Panel Board Service</h3>
+  </div>  <div class="card" onclick="openService('AC Wiring')">
+    <img src="https://images.unsplash.com/photo-1600566752355-35792bedcfea" />
+    <h3>AC Wiring</h3>
+  </div>  <div class="card" onclick="openService('Washing Machine Fixing')">
+    <img src="https://images.unsplash.com/photo-1621905252472-943afaa20e20" />
+    <h3>Washing Machine Fixing</h3>
+  </div>  <div class="card" onclick="openService('Tube Light Fixing')">
+    <img src="https://images.unsplash.com/photo-1517685352821-92cf88aee5a5" />
+    <h3>Tube Light Fixing</h3>
+  </div>  <div class="card" onclick="openService('Fan Fixing & Service')">
+    <img src="https://images.unsplash.com/photo-1581092918367-7a4c35f0d1e8" />
+    <h3>Fan Fixing & Service</h3>
+  </div>  <div class="card" onclick="openService('Electrical Inspection')">
+    <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758" />
+    <h3>Electrical Inspection</h3>
+  </div>  <div class="card" onclick="openService('Plumbing Inspection')">
+    <img src="https://images.unsplash.com/photo-1600566752355-35792bedcfea" />
+    <h3>Plumbing Inspection</h3>
+  </div>
+</div><footer>
+  <p>© 2026 EPECTRICAL | Kochi, Kerala, India</p>
+</footer><script>
+  function goHome() { window.location.href = 'home.html'; }
+  function goProducts() { window.location.href = 'products.html'; }
+  function goLogin() { window.location.href = 'login.html'; }
+
+  function openService(name) {
+    localStorage.setItem('selectedService', name);
+    window.location.href = 'service-detail.html';
+  }
+</script></body>
+</html>

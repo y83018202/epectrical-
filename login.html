@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EPECTRICAL | Login</title>
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; background: #f7f9fc; }
+    header { background: #0b3c5d; color: white; padding: 10px 15px; display: flex; align-items: center; gap: 10px; }
+    .logo { font-size: 20px; font-weight: bold; cursor: pointer; }.container { padding: 20px; max-width: 400px; margin: auto; }
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  text-align: center;
+}
+
+.title { font-size: 22px; font-weight: bold; margin-bottom: 10px; }
+
+input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  margin-top: 10px;
+  font-size: 16px;
+}
+
+.btn {
+  background: #f9a825;
+  border: none;
+  padding: 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 15px;
+  font-size: 16px;
+}
+
+.btn-secondary {
+  background: #0b3c5d;
+  color: white;
+}
+
+.note {
+  font-size: 13px;
+  color: #666;
+  margin-top: 10px;
+}
+
+  </style>
+</head>
+<body><header>
+  <div class="logo" onclick="goHome()">EPECTRICAL</div>
+</header><div class="container">
+  <div class="card">
+    <div class="title">Login / Register</div><input type="tel" id="phone" placeholder="Enter phone number" />
+
+<button class="btn" onclick="sendOTP()">Send OTP</button>
+
+<div id="otpSection" style="display:none;">
+  <input type="text" id="otp" placeholder="Enter OTP" />
+  <button class="btn btn-secondary" onclick="verifyOTP()">Verify OTP</button>
+</div>
+
+<div class="note">OTP will be sent via SMS</div>
+
+  </div>
+</div><script>
+  function goHome() {
+    window.location.href = 'home.html';
+  }
+
+  // TEMP UI logic – Firebase will be connected next
+  function sendOTP() {
+    const phone = document.getElementById('phone').value;
+    if (!phone) {
+      alert('Please enter phone number');
+      return;
+    }
+    document.getElementById('otpSection').style.display = 'block';
+    alert('OTP sent (demo). Firebase will be connected next.');
+  }
+
+  function verifyOTP() {
+    const otp = document.getElementById('otp').value;
+    if (!otp) {
+      alert('Enter OTP');
+      return;
+    }
+    alert('Login successful (demo)');
+    window.location.href = 'home.html';
+  }
+</script></body>
+</html>
